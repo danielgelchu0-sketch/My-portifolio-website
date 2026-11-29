@@ -4,15 +4,15 @@ import Card from "../ui/Card";
 function About() {
   return (
     <section id="about" className="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-      <SectionHeading eyebrow="01 / About Me" title="Background & Focus" />
+      <SectionHeading eyebrow="01 / About Me" title="Background &amp; Focus" />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <Card className="md:col-span-2 space-y-4">
           <p className="text-text-primary text-base sm:text-lg leading-relaxed">
-            I am driven by the belief that with ambition and dedication, software development empowers anyone to build meaningful solutions that connect and serve communities. As technology increasingly shapes our world, I chose the tech field to actively build tools that address real needs.
+            I am a third-year B.Sc. Software Engineering student at Haramaya University focused on Python and Django backend engineering alongside full-stack web development with React, Next.js, and Tailwind CSS.
           </p>
           <p className="text-text-secondary text-sm sm:text-base leading-relaxed">
-            Currently, I am a 3rd-year Software Engineering student at Haramaya University in Ethiopia, focusing on end-to-end full-stack development and practical software engineering.
+            During INSA&apos;s 3-month Summer Software Development Program (2026), I achieved an A+ assessment while designing relational schemas, authentication and RBAC flows, and deployed web applications. I prioritize clean architecture, verifiable automated tests, and reliable performance on low-bandwidth connections.
           </p>
         </Card>
 
@@ -22,20 +22,20 @@ function About() {
           </h3>
           <div className="space-y-3 text-sm">
             <div>
-              <p className="text-text-muted text-xs">Role</p>
-              <p className="text-text-primary font-medium">Software Engineering Student</p>
+              <p className="text-text-muted text-xs">Primary Focus</p>
+              <p className="text-text-primary font-medium">Python / Django Backend &amp; Full-Stack</p>
             </div>
             <div>
               <p className="text-text-muted text-xs">Institution</p>
-              <p className="text-text-primary font-medium">Haramaya University</p>
+              <p className="text-text-primary font-medium">Haramaya University (3rd Year)</p>
             </div>
             <div>
-              <p className="text-text-muted text-xs">Academic Standing</p>
-              <p className="text-text-primary font-medium">3rd-Year Undergraduate</p>
+              <p className="text-text-muted text-xs">Location &amp; Timezone</p>
+              <p className="text-text-primary font-medium">Harar, Ethiopia (UTC+3)</p>
             </div>
             <div>
-              <p className="text-text-muted text-xs">Location</p>
-              <p className="text-text-primary font-medium">Ethiopia</p>
+              <p className="text-text-muted text-xs">Availability</p>
+              <p className="text-text-primary font-medium">Remote Junior Roles, Internships &amp; Freelance</p>
             </div>
           </div>
         </Card>

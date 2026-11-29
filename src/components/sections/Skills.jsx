@@ -4,43 +4,55 @@ import Badge from "../ui/Badge";
 
 const SKILL_CATEGORIES = [
   {
-    category: "Frontend Development",
-    skills: [
-      { name: "HTML5", status: "comfortable" },
-      { name: "CSS3", status: "comfortable" },
-      { name: "JavaScript (ES6+)", status: "comfortable" },
-      { name: "React", status: "learning" },
-    ],
-  },
-  {
-    category: "Backend Development",
+    category: "Backend & APIs",
     skills: [
       { name: "Python", status: "comfortable" },
       { name: "Django", status: "comfortable" },
-      { name: "Node.js", status: "learning" },
+      { name: "Django REST Framework", status: "comfortable" },
+      { name: "Flask", status: "comfortable" },
+      { name: "Session & JWT Auth / RBAC", status: "comfortable" },
+      { name: "FastAPI", status: "learning" },
     ],
   },
   {
-    category: "Databases",
+    category: "Frontend Development",
+    skills: [
+      { name: "HTML5 & CSS3", status: "comfortable" },
+      { name: "JavaScript (ES6+)", status: "comfortable" },
+      { name: "Tailwind CSS", status: "comfortable" },
+      { name: "Next.js", status: "comfortable" },
+      { name: "HTMX & Bootstrap 5", status: "comfortable" },
+      { name: "React & TypeScript", status: "learning" },
+    ],
+  },
+  {
+    category: "Databases & ORMs",
     skills: [
       { name: "PostgreSQL", status: "comfortable" },
       { name: "SQLite", status: "comfortable" },
+      { name: "MySQL", status: "comfortable" },
+      { name: "Django ORM", status: "comfortable" },
+      { name: "Prisma ORM & SQLAlchemy", status: "comfortable" },
     ],
   },
   {
-    category: "Developer Tools",
+    category: "Testing, Tools & Deployment",
     skills: [
-      { name: "Git", status: "comfortable" },
-      { name: "GitHub", status: "comfortable" },
+      { name: "Git & GitHub", status: "comfortable" },
+      { name: "Linux", status: "comfortable" },
+      { name: "Django TestCase & Pytest", status: "comfortable" },
+      { name: "Render / Vercel / PythonAnywhere", status: "comfortable" },
+      { name: "Cloudflare Workers", status: "comfortable" },
     ],
   },
   {
-    category: "Computer Science Concepts",
+    category: "CS Foundations & Growing Skills",
     skills: [
-      { name: "Algorithms & Data Structures", status: "comfortable" },
-      { name: "Database Fundamentals", status: "comfortable" },
-      { name: "Computer Organization", status: "comfortable" },
-      { name: "Software Engineering Principles", status: "comfortable" },
+      { name: "Data Structures & Algorithms", status: "comfortable" },
+      { name: "Database Schema Design", status: "comfortable" },
+      { name: "SDLC & Clean Code", status: "comfortable" },
+      { name: "Java OOP", status: "learning" },
+      { name: "Django Channels (WebSockets)", status: "learning" },
     ],
   },
 ];
@@ -50,19 +62,19 @@ function Skills() {
     <section id="skills" className="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       <SectionHeading
         eyebrow="03 / Technical Toolkit"
-        title="Skills & Technologies"
-        subtitle="Practical engineering foundations with active growth in modern web technologies."
+        title="Skills &amp; Technologies"
+        subtitle="Clear distinction between production-tested backend tools and actively developing skills."
       />
 
       {/* Legend / Status note */}
       <div className="flex flex-wrap items-center gap-4 mb-8 text-xs font-mono">
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded bg-accent inline-block" />
-          <span className="text-text-primary">Comfortable / Proficient</span>
+          <span className="text-text-primary">Practical Experience</span>
         </div>
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded bg-surface-hover border border-border inline-block" />
-          <span className="text-text-secondary">Currently Learning / Building Experience</span>
+          <span className="text-text-secondary">Actively Expanding / Academic</span>
         </div>
       </div>
 
@@ -87,7 +99,7 @@ function Skills() {
                     {skill.name}
                     {skill.status === "learning" && (
                       <span className="ml-1 text-[10px] text-accent font-sans">
-                        (learning)
+                        (growing)
                       </span>
                     )}
                   </Badge>

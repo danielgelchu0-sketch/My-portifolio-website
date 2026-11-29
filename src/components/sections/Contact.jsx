@@ -8,10 +8,35 @@ function Contact() {
       <SectionHeading
         eyebrow="05 / Get In Touch"
         title="Connect &amp; Collaborate"
-        subtitle="I am actively building software, exploring full-stack engineering opportunities, and open to collaboration. Reach out through my profiles below."
+        subtitle="Open to international remote junior Python/Django or full-stack roles, internships, and freelance projects. Based in Ethiopia (UTC+3)."
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Email Card */}
+        <Card className="flex flex-col justify-between space-y-4 hover:border-accent/40 transition-all">
+          <div className="space-y-2">
+            <div className="w-10 h-10 rounded-lg bg-surface-hover flex items-center justify-center text-accent mb-3">
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 className="text-lg font-bold text-text-primary">Email</h3>
+            <p className="text-xs sm:text-sm text-text-secondary">
+              Best channel for job opportunities, technical interviews, and project inquiries.
+            </p>
+          </div>
+          <Button
+            href="mailto:danielgelchu0@gmail.com"
+            variant="primary"
+            className="w-full justify-between mt-4"
+          >
+            <span className="truncate">danielgelchu0@gmail.com</span>
+            <svg className="w-4 h-4 shrink-0 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </Button>
+        </Card>
+
         {/* GitHub Card */}
         <Card className="flex flex-col justify-between space-y-4 hover:border-accent/40 transition-all">
           <div className="space-y-2">
@@ -26,7 +51,7 @@ function Contact() {
             </div>
             <h3 className="text-lg font-bold text-text-primary">GitHub</h3>
             <p className="text-xs sm:text-sm text-text-secondary">
-              Explore repositories, open-source code, and software development history.
+              Inspect source code, database schemas, and automated test suites.
             </p>
           </div>
           <Button
@@ -53,7 +78,7 @@ function Contact() {
             </div>
             <h3 className="text-lg font-bold text-text-primary">LinkedIn</h3>
             <p className="text-xs sm:text-sm text-text-secondary">
-              Connect professionally, view academic milestones, and network.
+              Connect professionally and view academic &amp; training milestones.
             </p>
           </div>
           <Button

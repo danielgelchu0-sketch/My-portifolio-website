@@ -17,7 +17,7 @@ function Hero() {
         {/* Status Pill */}
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-border text-xs font-mono text-text-secondary mb-8">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span>Haramaya University &bull; Software Engineering (3rd Year)</span>
+          <span>Haramaya University &bull; 3rd-Year Software Engineering &bull; UTC+3</span>
         </div>
 
         {/* Heading Hierarchy: single h1 */}
@@ -26,12 +26,12 @@ function Hero() {
         </h1>
 
         <p className="text-lg sm:text-xl md:text-2xl text-accent font-medium mb-6">
-          Software Engineering Student &amp; Full-Stack Developer
+          Python / Django Backend &amp; Full-Stack Developer
         </p>
 
         {/* Value Prop */}
         <p className="text-base sm:text-lg text-text-secondary max-w-2xl mx-auto mb-10 leading-relaxed">
-          I build and ship production-ready, full-stack software designed to solve real-world problems with scalable architecture and clean code.
+          I build database-backed Django REST APIs, relational PostgreSQL systems, and React/Next.js web applications designed to solve practical problems. Based in Ethiopia (UTC+3) and open to remote junior developer roles and internships.
         </p>
 
         {/* CTA Buttons */}
@@ -52,6 +52,16 @@ function Hero() {
                 d="M19 14l-7 7m0 0l-7-7m7 7V3"
               />
             </svg>
+          </Button>
+
+          <Button
+            href="https://github.com/danielgelchu0-sketch"
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="outline"
+            className="text-base px-6 py-3"
+          >
+            GitHub
           </Button>
 
           <Button href="#contact" variant="outline" className="text-base px-6 py-3">
