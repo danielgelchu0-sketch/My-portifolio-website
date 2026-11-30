@@ -1,72 +1,151 @@
-import Button from "../ui/Button";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  Award,
+  Mail,
+  ShieldCheck,
+  Terminal,
+} from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "../ui/SocialIcons";
 
 function Hero() {
   return (
     <section
       id="hero"
       aria-label="Introduction"
-      className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8 overflow-hidden"
+      className="relative overflow-hidden bg-gradient-to-b from-white via-amber-50/25 to-slate-50 pt-12 pb-16 lg:py-24"
     >
-      {/* Subtle background ambient glow */}
+      {/* Subtle warm radial glow matching Yahiwenis editorial hero */}
       <div
-        className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-accent/10 rounded-full blur-3xl pointer-events-none -z-10"
+        className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[360px] bg-gradient-to-tr from-amber-100/45 via-rose-100/25 to-slate-200/30 rounded-full blur-3xl pointer-events-none"
         aria-hidden="true"
       />
 
-      <div className="max-w-4xl mx-auto text-center">
-        {/* Status Pill */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-border text-xs font-mono text-text-secondary mb-8">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span>Haramaya University &bull; 3rd-Year Software Engineering &bull; UTC+3</span>
-        </div>
-
-        {/* Heading Hierarchy: single h1 */}
-        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-text-primary tracking-tight leading-[1.1] mb-6">
-          Hi, I&apos;m <span className="text-transparent bg-clip-text bg-gradient-to-r from-text-primary via-accent-hover to-accent">Daniel Gelchu</span>
-        </h1>
-
-        <p className="text-lg sm:text-xl md:text-2xl text-accent font-medium mb-6">
-          Python / Django Backend &amp; Full-Stack Developer
-        </p>
-
-        {/* Value Prop */}
-        <p className="text-base sm:text-lg text-text-secondary max-w-2xl mx-auto mb-10 leading-relaxed">
-          I build database-backed Django REST APIs, relational PostgreSQL systems, and React/Next.js web applications designed to solve practical problems. Based in Ethiopia (UTC+3) and open to remote junior developer roles and internships.
-        </p>
-
-        {/* CTA Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          <Button href="#projects" variant="primary" className="text-base px-6 py-3">
-            View Projects
-            <svg
-              className="w-4 h-4 ml-2"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M19 14l-7 7m0 0l-7-7m7 7V3"
-              />
-            </svg>
-          </Button>
-
-          <Button
-            href="https://github.com/danielgelchu0-sketch"
-            target="_blank"
-            rel="noopener noreferrer"
-            variant="outline"
-            className="text-base px-6 py-3"
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          {/* Left Text Column */}
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-7 text-center lg:text-left space-y-6"
           >
-            GitHub
-          </Button>
+            {/* Heritage Subtitle Pill */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-heritage-50 border border-heritage-200 text-heritage-800 text-xs font-semibold tracking-wide shadow-2xs">
+              <span className="w-2 h-2 rounded-full bg-gold animate-pulse" />
+              <span>Haramaya University &bull; 3rd-Year Software Engineering &bull; UTC+3</span>
+            </div>
 
-          <Button href="#contact" variant="outline" className="text-base px-6 py-3">
-            Contact
-          </Button>
+            {/* Editorial Serif Headline */}
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.14] font-serif">
+              Building{" "}
+              <span className="text-navy underline decoration-gold/60 decoration-4 underline-offset-8">
+                Reliable Backend Systems
+              </span>{" "}
+              &amp; Practical Web Applications.
+            </h1>
+
+            {/* Grounded Introduction */}
+            <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              I&apos;m <strong className="text-slate-900 font-semibold">Daniel Gelchu</strong>, a Python &amp; Django backend developer and full-stack builder from Ethiopia. I design normalized PostgreSQL databases, tested REST APIs, and React/Next.js interfaces built for real-world reliability.
+            </p>
+
+            {/* Primary Action Buttons */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-1">
+              <a
+                href="#projects"
+                className="px-6 py-3.5 rounded-xl bg-navy hover:bg-navy-light text-white font-bold text-sm shadow-md hover:shadow-lg transition-all inline-flex items-center gap-2 hover:scale-[1.02]"
+              >
+                <Terminal className="w-4 h-4 text-gold" />
+                <span>Explore Featured Work</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+
+              <a
+                href="#contact"
+                className="px-6 py-3.5 rounded-xl bg-burgundy hover:bg-burgundy-light text-white font-semibold text-sm shadow-md transition-all inline-flex items-center gap-2 hover:scale-[1.02]"
+              >
+                <Mail className="w-4 h-4 text-gold-light" />
+                <span>Contact Me</span>
+              </a>
+            </div>
+
+            {/* Direct Trust Links */}
+            <div className="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs font-semibold">
+              <a
+                href="https://github.com/danielgelchu0-sketch"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white text-slate-800 hover:bg-slate-100 border border-slate-200 transition-colors shadow-2xs"
+              >
+                <GithubIcon className="w-4 h-4 text-navy" />
+                <span>github.com/danielgelchu0-sketch</span>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/daniel-gelchu-30819b452"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-sky-50 text-sky-800 hover:bg-sky-100 border border-sky-200 transition-colors shadow-2xs"
+              >
+                <LinkedinIcon className="w-4 h-4 text-sky-700" />
+                <span>LinkedIn Profile</span>
+              </a>
+            </div>
+          </motion.div>
+
+          {/* Right Portrait & Trust Frame (matching Yahiwenis dimensional showcase card) */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.15 }}
+            className="lg:col-span-5 flex flex-col items-center justify-center relative"
+          >
+            <div className="relative p-5 sm:p-6 rounded-3xl bg-gradient-to-b from-white to-heritage-50 border border-heritage-200 shadow-2xl max-w-sm w-full">
+              <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-2xl bg-navy border border-gold/30">
+                <img
+                  src="/images/daniel-gelchu.webp"
+                  alt="Daniel Gelchu — Software Engineer"
+                  className="w-full h-full object-cover object-top"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-dark/90 via-navy-dark/40 to-transparent p-4 text-white">
+                  <p className="font-serif font-bold text-base">Daniel Gelchu</p>
+                  <p className="text-xs text-gold-light">
+                    Open to Remote Junior Roles &amp; Internships
+                  </p>
+                </div>
+              </div>
+
+              {/* Floating Verified Credential Pill */}
+              <motion.div
+                initial={{ opacity: 0, x: -16 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.45, duration: 0.5 }}
+                className="mt-4 sm:mt-0 sm:absolute sm:-top-4 sm:-left-6 px-3.5 py-2 rounded-xl bg-white border border-heritage-200 shadow-lg flex items-center gap-2.5 animate-float-slow"
+              >
+                <div className="w-8 h-8 rounded-lg bg-burgundy/10 text-burgundy flex items-center justify-center">
+                  <Award className="w-4 h-4" />
+                </div>
+                <div>
+                  <p className="text-xs font-bold text-slate-900">INSA Summer Program</p>
+                  <p className="text-[11px] text-slate-500">A+ Assessment (2026)</p>
+                </div>
+              </motion.div>
+
+              {/* Floating Test/Deployment Pill */}
+              <motion.div
+                initial={{ opacity: 0, x: 16 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.6, duration: 0.5 }}
+                className="mt-2 sm:mt-0 sm:absolute sm:-bottom-4 sm:-right-4 px-3.5 py-2 rounded-xl bg-navy text-white border border-gold/40 shadow-xl flex items-center gap-2.5"
+              >
+                <ShieldCheck className="w-4 h-4 text-gold shrink-0" />
+                <span className="text-xs font-semibold">
+                  198+ Automated Tests &bull; Live Apps
+                </span>
+              </motion.div>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

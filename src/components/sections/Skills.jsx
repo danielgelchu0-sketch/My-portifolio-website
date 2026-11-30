@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+import { Code2, Database, Layers, Server, Wrench } from "lucide-react";
 import SectionHeading from "../ui/SectionHeading";
 import Card from "../ui/Card";
 import Badge from "../ui/Badge";
@@ -5,6 +7,7 @@ import Badge from "../ui/Badge";
 const SKILL_CATEGORIES = [
   {
     category: "Backend & APIs",
+    icon: Server,
     skills: [
       { name: "Python", status: "comfortable" },
       { name: "Django", status: "comfortable" },
@@ -16,6 +19,7 @@ const SKILL_CATEGORIES = [
   },
   {
     category: "Frontend Development",
+    icon: Code2,
     skills: [
       { name: "HTML5 & CSS3", status: "comfortable" },
       { name: "JavaScript (ES6+)", status: "comfortable" },
@@ -27,6 +31,7 @@ const SKILL_CATEGORIES = [
   },
   {
     category: "Databases & ORMs",
+    icon: Database,
     skills: [
       { name: "PostgreSQL", status: "comfortable" },
       { name: "SQLite", status: "comfortable" },
@@ -36,7 +41,8 @@ const SKILL_CATEGORIES = [
     ],
   },
   {
-    category: "Testing, Tools & Deployment",
+    category: "Testing, Tools & Cloud",
+    icon: Wrench,
     skills: [
       { name: "Git & GitHub", status: "comfortable" },
       { name: "Linux", status: "comfortable" },
@@ -46,7 +52,8 @@ const SKILL_CATEGORIES = [
     ],
   },
   {
-    category: "CS Foundations & Growing Skills",
+    category: "Foundations & Growing",
+    icon: Layers,
     skills: [
       { name: "Data Structures & Algorithms", status: "comfortable" },
       { name: "Database Schema Design", status: "comfortable" },
@@ -59,55 +66,66 @@ const SKILL_CATEGORIES = [
 
 function Skills() {
   return (
-    <section id="skills" className="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-      <SectionHeading
-        eyebrow="03 / Technical Toolkit"
-        title="Skills &amp; Technologies"
-        subtitle="Clear distinction between production-tested backend tools and actively developing skills."
-      />
+    <section id="skills" className="py-20 bg-white">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="Technical Toolkit"
+          title="Skills &amp; Technologies"
+          subtitle="Clear separation between production-tested backend tools and actively developing skills."
+        />
 
-      {/* Legend / Status note */}
-      <div className="flex flex-wrap items-center gap-4 mb-8 text-xs font-mono">
-        <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded bg-accent inline-block" />
-          <span className="text-text-primary">Practical Experience</span>
+        <div className="flex flex-wrap items-center gap-5 mb-8 text-xs font-medium">
+          <div className="flex items-center gap-2">
+            <span className="w-3 h-3 rounded bg-navy inline-block" />
+            <span className="text-slate-700">Practical Project Experience</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="w-3 h-3 rounded bg-white border border-dashed border-slate-400 inline-block" />
+            <span className="text-slate-500">Actively Expanding / Academic</span>
+          </div>
         </div>
-        <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded bg-surface-hover border border-border inline-block" />
-          <span className="text-text-secondary">Actively Expanding / Academic</span>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {SKILL_CATEGORIES.map((group, idx) => {
+            const Icon = group.icon;
+            return (
+              <motion.div
+                key={group.category}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.4, delay: idx * 0.06 }}
+              >
+                <Card className="h-full hover:border-gold/60">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-9 h-9 rounded-xl bg-heritage-50 border border-heritage-200 text-burgundy flex items-center justify-center">
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <h3 className="text-base font-bold text-slate-900 font-serif">
+                      {group.category}
+                    </h3>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {group.skills.map((skill) => (
+                      <Badge
+                        key={skill.name}
+                        variant={skill.status === "learning" ? "learning" : "comfortable"}
+                      >
+                        {skill.name}
+                        {skill.status === "learning" && (
+                          <span className="ml-1.5 text-[10px] text-burgundy font-sans font-semibold">
+                            (growing)
+                          </span>
+                        )}
+                      </Badge>
+                    ))}
+                  </div>
+                </Card>
+              </motion.div>
+            );
+          })}
         </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {SKILL_CATEGORIES.map((group) => (
-          <Card key={group.category} className="space-y-4">
-            <h3 className="text-base font-semibold text-text-primary">
-              {group.category}
-            </h3>
-
-            <div className="flex flex-wrap gap-2">
-              {group.skills.map((skill) => (
-                <div key={skill.name} className="flex items-center gap-1">
-                  <Badge
-                    variant={skill.status === "learning" ? "learning" : "comfortable"}
-                    className={
-                      skill.status === "learning"
-                        ? "border-dashed border-border text-text-secondary"
-                        : ""
-                    }
-                  >
-                    {skill.name}
-                    {skill.status === "learning" && (
-                      <span className="ml-1 text-[10px] text-accent font-sans">
-                        (growing)
-                      </span>
-                    )}
-                  </Badge>
-                </div>
-              ))}
-            </div>
-          </Card>
-        ))}
       </div>
     </section>
   );

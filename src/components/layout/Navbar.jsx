@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X, Mail, MapPin } from "lucide-react";
 
 const NAV_LINKS = [
   { label: "About", href: "#about" },
@@ -13,9 +15,7 @@ function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -24,116 +24,100 @@ function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-colors duration-200 ${
+      className={`sticky top-0 z-40 w-full border-b transition-all ${
         scrolled
-          ? "bg-background/90 backdrop-blur-md border-b border-border shadow-lg shadow-black/20"
-          : "bg-background/70 backdrop-blur-sm border-b border-border/50"
+          ? "border-slate-200 bg-white/95 backdrop-blur-md shadow-sm"
+          : "border-slate-200/80 bg-white/90 backdrop-blur-md"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Brand */}
-          <a
-            href="#"
-            className="flex items-center gap-2 text-text-primary font-bold tracking-tight text-lg hover:text-accent transition-colors focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 rounded"
-          >
-            <span className="w-2.5 h-2.5 rounded-full bg-accent inline-block animate-pulse"></span>
-            <span>Daniel Gelchu</span>
-          </a>
-
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-1" aria-label="Main Navigation">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="px-3.5 py-1.5 text-sm text-text-secondary hover:text-text-primary hover:bg-surface-hover rounded-md transition-colors font-medium focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
-              >
-                {link.label}
-              </a>
-            ))}
-            <a
-              href="#contact"
-              className="ml-3 px-4 py-1.5 text-xs font-mono uppercase tracking-wider bg-accent/15 text-accent-hover border border-accent/30 hover:bg-accent hover:text-white rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
-            >
-              Get In Touch
-            </a>
-          </nav>
-
-          {/* Mobile Hamburger Button */}
-          <div className="md:hidden flex items-center">
-            <button
-              type="button"
-              onClick={() => setIsOpen((prev) => !prev)}
-              className="p-2 text-text-secondary hover:text-text-primary hover:bg-surface-hover rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-accent"
-              aria-controls="mobile-menu"
-              aria-expanded={isOpen}
-              aria-label={isOpen ? "Close main menu" : "Open main menu"}
-            >
-              {isOpen ? (
-                <svg
-                  className="w-6 h-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
-              ) : (
-                <svg
-                  className="w-6 h-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 6h16M4 12h16M4 18h16"
-                  />
-                </svg>
-              )}
-            </button>
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-20">
+        {/* Monogram Emblem & Identity (Yahiwenis Choir header style) */}
+        <a href="#hero" className="flex items-center gap-3 group">
+          <div className="w-11 h-11 rounded-xl bg-navy text-gold flex items-center justify-center font-serif font-extrabold text-base tracking-tight border-2 border-gold/50 shadow-gold group-hover:scale-105 transition-transform">
+            DG
           </div>
-        </div>
-      </div>
+          <div className="flex flex-col">
+            <span className="text-lg font-bold tracking-tight text-navy group-hover:text-burgundy transition-colors font-serif">
+              Daniel Gelchu
+            </span>
+            <span className="text-xs text-slate-500 font-medium tracking-wide">
+              Python / Django &amp; Full-Stack Engineer
+            </span>
+          </div>
+        </a>
 
-      {/* Mobile Drawer */}
-      {isOpen && (
-        <nav
-          id="mobile-menu"
-          className="md:hidden border-b border-border bg-surface px-4 pt-2 pb-6 space-y-1"
-          aria-label="Mobile Navigation"
-        >
+        {/* Desktop Navigation */}
+        <nav className="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              onClick={closeMenu}
-              className="block px-3 py-2.5 rounded-lg text-base font-medium text-text-secondary hover:text-text-primary hover:bg-surface-hover transition-colors"
+              className="px-3.5 py-2 text-sm font-medium text-slate-700 hover:text-burgundy hover:bg-heritage-50 rounded-lg transition-colors"
             >
               {link.label}
             </a>
           ))}
-          <div className="pt-2">
-            <a
-              href="#contact"
-              onClick={closeMenu}
-              className="block w-full text-center px-4 py-2.5 text-sm font-medium bg-accent text-white hover:bg-accent-hover rounded-lg transition-colors"
-            >
-              Get In Touch
-            </a>
-          </div>
         </nav>
-      )}
+
+        {/* Right Actions */}
+        <div className="hidden lg:flex items-center gap-3">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-medium text-slate-600">
+            <MapPin className="w-3.5 h-3.5 text-gold-dark" />
+            <span>Ethiopia (UTC+3)</span>
+          </div>
+
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white bg-navy hover:bg-navy-light border border-navy rounded-lg shadow-sm transition-all hover:scale-[1.02]"
+          >
+            <Mail className="w-3.5 h-3.5 text-gold" />
+            <span>Get In Touch</span>
+          </a>
+        </div>
+
+        {/* Mobile Hamburger */}
+        <button
+          type="button"
+          onClick={() => setIsOpen((prev) => !prev)}
+          className="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 transition-colors"
+          aria-expanded={isOpen}
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+        >
+          {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        </button>
+      </div>
+
+      {/* Mobile Dropdown */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            className="lg:hidden overflow-hidden border-t border-slate-200 bg-white"
+          >
+            <nav className="px-4 py-4 space-y-1">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={closeMenu}
+                  className="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-burgundy hover:bg-heritage-50 transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
+              <a
+                href="#contact"
+                onClick={closeMenu}
+                className="mt-2 block text-center px-4 py-2.5 rounded-xl bg-navy text-white text-sm font-semibold"
+              >
+                Get In Touch
+              </a>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

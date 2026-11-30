@@ -1,134 +1,243 @@
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  ArrowRight,
+  ExternalLink,
+  Layers,
+  Radio,
+  Server,
+} from "lucide-react";
+import { GithubIcon } from "../ui/SocialIcons";
 import SectionHeading from "../ui/SectionHeading";
-import Card from "../ui/Card";
 import Badge from "../ui/Badge";
-import Button from "../ui/Button";
+import ProjectModal from "../ui/ProjectModal";
 import { projects } from "../../data/projects";
 
+const FILTERS = [
+  { id: "all", label: "All Projects" },
+  { id: "backend", label: "Python & Django" },
+  { id: "fullstack", label: "Full-Stack & Next.js" },
+];
+
 function Projects() {
+  const [activeFilter, setActiveFilter] = useState("all");
+  const [selectedProject, setSelectedProject] = useState(null);
+
+  const visibleProjects =
+    activeFilter === "all"
+      ? projects
+      : projects.filter((p) => p.category === activeFilter);
+
   return (
-    <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-      <SectionHeading
-        eyebrow="02 / Selected Work"
-        title="Featured Projects"
-        subtitle="Real, working software applications built with end-to-end functionality, practical architectures, and production deployments."
-      />
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {projects.map((project) => (
-          <Card
-            key={project.id}
-            className="flex flex-col justify-between group hover:border-accent/40 transition-all duration-300"
-          >
+    <>
+      {/* Live Verification Banner (inspired by Yahiwenis showcase banner) */}
+      <section className="bg-gradient-to-r from-burgundy-dark via-slate-900 to-navy text-white py-7 border-b border-gold/20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-5">
+          <div className="flex items-center gap-4 text-center md:text-left">
+            <div className="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/40 flex items-center justify-center shrink-0">
+              <Radio className="w-6 h-6 text-gold animate-pulse" />
+            </div>
             <div>
-              {/* Header: Title and Status/Role */}
-              <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
-                <h3 className="text-xl font-bold text-text-primary group-hover:text-accent-hover transition-colors">
-                  {project.title}
-                </h3>
-                {project.status && (
-                  <span className="px-2.5 py-0.5 rounded text-xs font-mono bg-surface-hover text-text-secondary border border-border">
-                    {project.status}
-                  </span>
-                )}
-              </div>
-
-              {/* Role */}
-              <p className="text-xs font-mono text-accent mb-4">
-                {project.role}
+              <h3 className="text-base sm:text-lg font-bold font-serif">
+                Inspect Live Production Deployments
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-300">
+                Test working Django &amp; PostgreSQL platforms running live in production today.
               </p>
-
-              {/* Summary */}
-              <p className="text-sm text-text-secondary mb-5 leading-relaxed">
-                {project.summary}
-              </p>
-
-              {/* Key Features */}
-              {project.features && project.features.length > 0 && (
-                <div className="mb-6">
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-text-muted mb-2.5">
-                    Key Features &amp; Capabilities
-                  </h4>
-                  <ul className="space-y-2 text-xs text-text-secondary">
-                    {project.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <span className="text-accent mt-0.5 select-none" aria-hidden="true">&bull;</span>
-                        <span className="leading-normal">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
             </div>
+          </div>
 
-            <div className="pt-4 border-t border-border/50">
-              {/* Tech Stack Badges */}
-              {project.techStack && project.techStack.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 mb-5">
-                  {project.techStack.map((tech) => (
-                    <Badge key={tech}>{tech}</Badge>
-                  ))}
-                </div>
-              )}
+          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+            <a
+              href="https://campus-gabaa.onrender.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-navy hover:bg-heritage-50 font-bold text-xs shadow-lg transition-all hover:scale-105"
+            >
+              <span>Campus Gabaa Live</span>
+              <ArrowRight className="w-3.5 h-3.5 text-burgundy" />
+            </a>
+            <a
+              href="https://hkhc.pythonanywhere.com/discussions/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gold text-navy-dark hover:bg-gold-light font-bold text-xs shadow-lg transition-all hover:scale-105"
+            >
+              <span>HKHC Forum Live</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </div>
+      </section>
 
-              {/* Action Links */}
-              <div className="flex items-center gap-3">
-                {project.liveUrl && (
-                  <Button
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    variant="primary"
-                    className="text-xs py-2 px-3.5"
-                    aria-label={`View live site for ${project.title} (opens in new tab)`}
+      <section id="projects" className="py-20 bg-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <SectionHeading
+              eyebrow="Selected Engineering Work"
+              title="Featured Systems &amp; Applications"
+              subtitle="Real projects backed by source code, relational schemas, automated tests, and production deployments."
+            />
+
+            {/* Animated Filter Tabs */}
+            <div className="inline-flex items-center p-1.5 rounded-xl bg-slate-100 border border-slate-200 self-start lg:self-auto mb-6 lg:mb-10">
+              {FILTERS.map((tab) => {
+                const active = activeFilter === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveFilter(tab.id)}
+                    className={`relative px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors cursor-pointer ${
+                      active ? "text-white" : "text-slate-600 hover:text-navy"
+                    }`}
                   >
-                    <span>Live Demo</span>
-                    <svg
-                      className="w-3.5 h-3.5 ml-1.5"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                      aria-hidden="true"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                    {active && (
+                      <motion.span
+                        layoutId="projectFilterPill"
+                        transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                        className="absolute inset-0 rounded-lg bg-navy shadow-sm"
                       />
-                    </svg>
-                  </Button>
-                )}
-
-                {project.repoUrl && (
-                  <Button
-                    href={project.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    variant="outline"
-                    className="text-xs py-2 px-3.5"
-                    aria-label={`View source code repository for ${project.title} (opens in new tab)`}
-                  >
-                    <span>Source Code</span>
-                    <svg
-                      className="w-3.5 h-3.5 ml-1.5"
-                      fill="currentColor"
-                      viewBox="0 0 24 24"
-                      aria-hidden="true"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        clipRule="evenodd"
-                        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-                      />
-                    </svg>
-                  </Button>
-                )}
-              </div>
+                    )}
+                    <span className="relative z-10">{tab.label}</span>
+                  </button>
+                );
+              })}
             </div>
-          </Card>
-        ))}
-      </div>
-    </section>
+          </div>
+
+          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            <AnimatePresence mode="popLayout">
+              {visibleProjects.map((project, idx) => (
+                <motion.article
+                  layout
+                  key={project.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.4, delay: idx * 0.05 }}
+                  whileHover={{ y: -5 }}
+                  className="flex flex-col justify-between bg-white rounded-2xl border border-slate-200 shadow-card hover:shadow-xl hover:border-gold/60 overflow-hidden transition-all"
+                >
+                  <div>
+                    {/* Visual Header: Real Screenshot or Architectural Banner */}
+                    {project.image ? (
+                      <div className="relative h-44 w-full overflow-hidden bg-slate-100 border-b border-slate-200 group">
+                        <img
+                          src={project.image}
+                          alt={`${project.title} preview`}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/70 via-transparent to-transparent" />
+                        <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-navy shadow-sm border border-heritage-200">
+                          {project.status}
+                        </span>
+                      </div>
+                    ) : (
+                      <div className="relative h-44 w-full bg-gradient-to-br from-navy via-navy-light to-burgundy-dark p-5 flex flex-col justify-between border-b border-gold/20">
+                        <div className="flex items-center justify-between">
+                          <div className="w-10 h-10 rounded-xl bg-white/10 border border-gold/30 flex items-center justify-center text-gold">
+                            <Server className="w-5 h-5" />
+                          </div>
+                          <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/10 text-gold-light border border-white/15">
+                            {project.status}
+                          </span>
+                        </div>
+                        <div>
+                          <p className="text-[11px] font-mono uppercase tracking-wider text-gold">
+                            Backend / System Architecture
+                          </p>
+                          <p className="text-base font-bold text-white font-serif mt-0.5">
+                            {project.accentLabel}
+                          </p>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Body */}
+                    <div className="p-6">
+                      <p className="text-xs font-semibold text-burgundy mb-1.5">
+                        {project.role}
+                      </p>
+                      <h3 className="text-xl font-bold text-slate-900 font-serif mb-2.5">
+                        {project.title}
+                      </h3>
+                      <p className="text-sm text-slate-600 leading-relaxed mb-4">
+                        {project.summary}
+                      </p>
+
+                      <ul className="space-y-1.5 text-xs text-slate-600 mb-4">
+                        {project.features.slice(0, 2).map((feat, i) => (
+                          <li key={i} className="flex items-start gap-2">
+                            <span className="text-gold-dark font-bold mt-0.5">&bull;</span>
+                            <span>{feat}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  {/* Footer */}
+                  <div className="px-6 pb-6 pt-4 border-t border-slate-100 space-y-4">
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.techStack.slice(0, 4).map((tech) => (
+                        <Badge key={tech} variant="comfortable">
+                          {tech}
+                        </Badge>
+                      ))}
+                      {project.techStack.length > 4 && (
+                        <Badge variant="default">
+                          +{project.techStack.length - 4}
+                        </Badge>
+                      )}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-burgundy hover:bg-burgundy-light text-white text-xs font-semibold transition-colors"
+                        >
+                          <span>Live Demo</span>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                      {project.repoUrl && (
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-navy hover:bg-navy-light text-white text-xs font-semibold transition-colors"
+                        >
+                          <GithubIcon className="w-3.5 h-3.5" />
+                          <span>Code</span>
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(project)}
+                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-heritage-50 hover:bg-heritage-100 text-heritage-800 border border-heritage-200 text-xs font-semibold transition-colors cursor-pointer ml-auto"
+                      >
+                        <Layers className="w-3.5 h-3.5 text-gold-dark" />
+                        <span>Details</span>
+                      </button>
+                    </div>
+                  </div>
+                </motion.article>
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        </div>
+      </section>
+
+      <ProjectModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
+    </>
   );
 }
 
