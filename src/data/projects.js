@@ -1,7 +1,13 @@
-/**
- * Verified portfolio projects with real repositories, stacks, and live deployments.
- */
+import campusGabaaJpg from "../assets/images/campus-gabaa.jpg";
+import campusGabaaWebp from "../assets/images/campus-gabaa.webp";
+import hkhcChatJpg from "../assets/images/hkhc-chat.jpg";
+import hkhcChatWebp from "../assets/images/hkhc-chat.webp";
+import ychChoirJpg from "../assets/images/ych-choir.jpg";
+import ychChoirWebp from "../assets/images/ych-choir.webp";
 
+/**
+ * Verified portfolio projects with bundled WebP/JPEG previews, repositories, and live links.
+ */
 export const projects = [
   {
     id: "campus-gabaa",
@@ -19,7 +25,8 @@ export const projects = [
       "Trilingual localization (English, Afaan Oromoo, Amharic) and 18 Django tests"
     ],
     techStack: ["Python", "Django 5.2", "PostgreSQL", "Bootstrap 5", "GNU gettext", "Render"],
-    image: "/images/campus-gabaa.webp",
+    image: campusGabaaJpg,
+    imageWebp: campusGabaaWebp,
     liveUrl: "https://campus-gabaa.onrender.com/",
     repoUrl: "https://github.com/danielgelchu0-sketch/campus_gabaa",
     status: "Live Production"
@@ -40,7 +47,8 @@ export const projects = [
       "Verified with 129 automated tests across 11 dedicated test modules"
     ],
     techStack: ["Python", "Django", "HTMX", "Bleach", "PostgreSQL / SQLite", "PythonAnywhere"],
-    image: "/images/hkhc-chat.webp",
+    image: hkhcChatJpg,
+    imageWebp: hkhcChatWebp,
     liveUrl: "https://hkhc.pythonanywhere.com/discussions/",
     repoUrl: "https://github.com/danielgelchu0-sketch/KHCHY",
     status: "Live Production"
@@ -61,7 +69,8 @@ export const projects = [
       "Automated Telegram webhook notifications for community announcements"
     ],
     techStack: ["Next.js 14", "TypeScript", "React", "Tailwind CSS", "Prisma ORM", "PostgreSQL", "NextAuth"],
-    image: "/images/ych-choir.webp",
+    image: ychChoirJpg,
+    imageWebp: ychChoirWebp,
     liveUrl: null,
     repoUrl: "https://github.com/danielgelchu0-sketch/real-Yahiwenis-choir-website",
     status: "Completed"

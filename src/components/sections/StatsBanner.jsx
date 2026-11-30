@@ -38,9 +38,9 @@ function StatsBanner() {
             return (
               <motion.div
                 key={stat.label}
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
+                viewport={{ once: true, amount: 0.05 }}
                 transition={{ duration: 0.45, delay: idx * 0.08 }}
                 whileHover={{ y: -3 }}
                 className="p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xs hover:border-gold/40 transition-colors"

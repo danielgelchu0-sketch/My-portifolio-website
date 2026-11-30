@@ -37,12 +37,17 @@ function ProjectModal({ project, onClose }) {
           >
             {project.image && (
               <div className="relative h-52 sm:h-64 w-full overflow-hidden bg-navy">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent" />
+                <picture className="block w-full h-full">
+                  {project.imageWebp && (
+                    <source srcSet={project.imageWebp} type="image/webp" />
+                  )}
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="block w-full h-full object-cover object-top"
+                  />
+                </picture>
+                <div className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent pointer-events-none" />
               </div>
             )}
 

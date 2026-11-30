@@ -1,16 +1,10 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  ArrowRight,
-  ExternalLink,
-  Layers,
-  Radio,
-  Server,
-} from "lucide-react";
-import { GithubIcon } from "../ui/SocialIcons";
+import { ArrowRight, ExternalLink, Layers, Radio, Server } from "lucide-react";
 import SectionHeading from "../ui/SectionHeading";
 import Badge from "../ui/Badge";
 import ProjectModal from "../ui/ProjectModal";
+import { GithubIcon } from "../ui/SocialIcons";
 import { projects } from "../../data/projects";
 
 const FILTERS = [
@@ -30,7 +24,6 @@ function Projects() {
 
   return (
     <>
-      {/* Live Verification Banner (inspired by Yahiwenis showcase banner) */}
       <section className="bg-gradient-to-r from-burgundy-dark via-slate-900 to-navy text-white py-7 border-b border-gold/20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-5">
           <div className="flex items-center gap-4 text-center md:text-left">
@@ -79,7 +72,6 @@ function Projects() {
               subtitle="Real projects backed by source code, relational schemas, automated tests, and production deployments."
             />
 
-            {/* Animated Filter Tabs */}
             <div className="inline-flex items-center p-1.5 rounded-xl bg-slate-100 border border-slate-200 self-start lg:self-auto mb-6 lg:mb-10">
               {FILTERS.map((tab) => {
                 const active = activeFilter === tab.id;
@@ -112,30 +104,37 @@ function Projects() {
                 <motion.article
                   layout
                   key={project.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ duration: 0.4, delay: idx * 0.05 }}
-                  whileHover={{ y: -5 }}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.35, delay: idx * 0.04 }}
+                  whileHover={{ y: -4 }}
                   className="flex flex-col justify-between bg-white rounded-2xl border border-slate-200 shadow-card hover:shadow-xl hover:border-gold/60 overflow-hidden transition-all"
                 >
                   <div>
-                    {/* Visual Header: Real Screenshot or Architectural Banner */}
                     {project.image ? (
-                      <div className="relative h-44 w-full overflow-hidden bg-slate-100 border-b border-slate-200 group">
-                        <img
-                          src={project.image}
-                          alt={`${project.title} preview`}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/70 via-transparent to-transparent" />
+                      <div className="relative h-48 w-full overflow-hidden bg-slate-100 border-b border-slate-200 group">
+                        <picture className="block w-full h-full">
+                          {project.imageWebp && (
+                            <source srcSet={project.imageWebp} type="image/webp" />
+                          )}
+                          <img
+                            src={project.image}
+                            alt={`${project.title} preview`}
+                            width={720}
+                            height={518}
+                            loading="eager"
+                            decoding="async"
+                            className="block w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                          />
+                        </picture>
+                        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-navy-dark/55 to-transparent pointer-events-none" />
                         <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-navy shadow-sm border border-heritage-200">
                           {project.status}
                         </span>
                       </div>
                     ) : (
-                      <div className="relative h-44 w-full bg-gradient-to-br from-navy via-navy-light to-burgundy-dark p-5 flex flex-col justify-between border-b border-gold/20">
+                      <div className="relative h-48 w-full bg-gradient-to-br from-navy via-navy-light to-burgundy-dark p-5 flex flex-col justify-between border-b border-gold/20">
                         <div className="flex items-center justify-between">
                           <div className="w-10 h-10 rounded-xl bg-white/10 border border-gold/30 flex items-center justify-center text-gold">
                             <Server className="w-5 h-5" />
@@ -155,7 +154,6 @@ function Projects() {
                       </div>
                     )}
 
-                    {/* Body */}
                     <div className="p-6">
                       <p className="text-xs font-semibold text-burgundy mb-1.5">
                         {project.role}
@@ -178,7 +176,6 @@ function Projects() {
                     </div>
                   </div>
 
-                  {/* Footer */}
                   <div className="px-6 pb-6 pt-4 border-t border-slate-100 space-y-4">
                     <div className="flex flex-wrap gap-1.5">
                       {project.techStack.slice(0, 4).map((tech) => (
