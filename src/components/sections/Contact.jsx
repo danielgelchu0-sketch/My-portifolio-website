@@ -19,7 +19,10 @@ function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 bg-white">
+    <section
+      id="contact"
+      className="py-20 bg-heritage-50/60 border-t border-heritage-200/70"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Get In Touch"
@@ -35,7 +38,7 @@ function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.4 }}
           >
-            <Card className="h-full flex flex-col justify-between space-y-5 hover:border-gold/60">
+            <Card className="h-full flex flex-col justify-between space-y-5 hover:border-gold/65">
               <div className="space-y-2.5">
                 <div className="w-11 h-11 rounded-xl bg-burgundy text-gold-light flex items-center justify-center">
                   <Mail className="w-5 h-5" />
@@ -84,7 +87,7 @@ function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.08 }}
           >
-            <Card className="h-full flex flex-col justify-between space-y-5 hover:border-gold/60">
+            <Card className="h-full flex flex-col justify-between space-y-5 hover:border-gold/65">
               <div className="space-y-2.5">
                 <div className="w-11 h-11 rounded-xl bg-navy text-white flex items-center justify-center">
                   <GithubIcon className="w-5 h-5" />
@@ -116,7 +119,7 @@ function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.16 }}
           >
-            <Card className="h-full flex flex-col justify-between space-y-5 hover:border-gold/60">
+            <Card className="h-full flex flex-col justify-between space-y-5 hover:border-gold/65">
               <div className="space-y-2.5">
                 <div className="w-11 h-11 rounded-xl bg-sky-50 text-[#0a66c2] border border-sky-200 flex items-center justify-center">
                   <LinkedinIcon className="w-5 h-5" />

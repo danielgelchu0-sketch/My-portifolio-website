@@ -7,11 +7,17 @@ import Badge from "./Badge";
 function ProjectModal({ project, onClose }) {
   useEffect(() => {
     if (!project) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const handleKey = (e) => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKey);
+    };
   }, [project, onClose]);
 
   return (
@@ -22,7 +28,7 @@ function ProjectModal({ project, onClose }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-dark/70 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-dark/75 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-title"
@@ -55,7 +61,7 @@ function ProjectModal({ project, onClose }) {
               type="button"
               onClick={onClose}
               aria-label="Close project details"
-              className="absolute top-4 right-4 p-2 rounded-full bg-white/90 hover:bg-white text-slate-700 hover:text-navy shadow-md border border-slate-200 transition-colors cursor-pointer"
+              className="absolute top-4 right-4 p-2 rounded-full bg-white/95 hover:bg-white text-slate-700 hover:text-navy shadow-md border border-slate-200 transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
